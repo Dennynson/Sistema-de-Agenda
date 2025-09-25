@@ -1,0 +1,212 @@
+@startuml AgendaClassDiagram
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #343A40
+skinparam interfaceBackgroundColor #E3F2FD
+skinparam interfaceBorderColor #1976D2
+
+title Sistema de Agenda - Diagrama de Classes UML
+
+package "Domain" {
+    class Event {
+        - id : int
+        - title : string
+        - description : string
+        - startDateTime : time_point
+        - endDateTime : time_point
+        - category : shared_ptr<Category>
+        - recurrence : unique_ptr<Recurrence>
+        - owner : shared_ptr<User>
+        + Event(title, startDateTime, endDateTime)
+        + getId() : int
+        + getTitle() : string
+        + getCategory() : shared_ptr<Category>
+        + getOwner() : shared_ptr<User>
+        + isRecurring() : bool
+        + setCategory(category) : void
+        + setRecurrence(recurrence) : void
+        + setOwner(owner) : void
+    }
+
+    class User {
+        - id : int
+        - name : string
+        - email : string
+        + User(name, email)
+        + getId() : int
+        + getName() : string
+        + getEmail() : string
+        + setEmail(email) : void
+        + operator==(other) : bool
+    }
+
+    class Category {
+        - id : int
+        - name : string
+        - color : string
+        - parentCategory : shared_ptr<Category>
+        + Category(name, color)
+        + getId() : int
+        + getName() : string
+        + getColor() : string
+        + getParentCategory() : shared_ptr<Category>
+        + setParentCategory(parent) : void
+        + operator==(other) : bool
+    }
+
+    abstract class Recurrence {
+        # type : RecurrenceType
+        # interval : int
+        + Recurrence(type, interval)
+        + {abstract} getNextOccurrence(currentDate) : time_point
+        + getType() : RecurrenceType
+        + getInterval() : int
+    }
+
+    enum RecurrenceType {
+        DAILY
+        WEEKLY
+        MONTHLY
+    }
+
+    class DailyRecurrence extends Recurrence {
+        + DailyRecurrence(interval)
+        + getNextOccurrence(currentDate) : time_point
+    }
+
+    class WeeklyRecurrence extends Recurrence {
+        + WeeklyRecurrence(interval)
+        + getNextOccurrence(currentDate) : time_point
+    }
+}
+
+package "Interfaces" {
+    interface IEventRepository {
+        + {abstract} save(event) : int
+        + {abstract} findById(eventId) : unique_ptr<Event>
+        + {abstract} findAll() : vector<unique_ptr<Event>>
+        + {abstract} remove(eventId) : bool
+    }
+
+    interface ICategoryRepository {
+        + {abstract} save(category) : int
+        + {abstract} findById(categoryId) : shared_ptr<Category>
+        + {abstract} findAll() : vector<shared_ptr<Category>>
+        + {abstract} remove(categoryId) : bool
+    }
+
+    interface IUserRepository {
+        + {abstract} save(user) : int
+        + {abstract} findById(userId) : shared_ptr<User>
+        + {abstract} findByEmail(email) : shared_ptr<User>
+        + {abstract} findAll() : vector<shared_ptr<User>>
+        + {abstract} remove(userId) : bool
+    }
+
+    interface ICalendarService {
+        + {abstract} createEvent(event) : bool
+        + {abstract} getEventsForDate(date) : vector<unique_ptr<Event>>
+        + {abstract} updateEvent(event) : bool
+        + {abstract} deleteEvent(eventId) : bool
+    }
+}
+
+package "Persistence" {
+    class FileEventRepository implements IEventRepository {
+        - filePath : string
+        + FileEventRepository(filePath)
+        + save(event) : int
+        + findById(eventId) : unique_ptr<Event>
+        + findAll() : vector<unique_ptr<Event>>
+        + remove(eventId) : bool
+    }
+
+    class FileCategoryRepository implements ICategoryRepository {
+        - filePath : string
+        + FileCategoryRepository(filePath)
+        + save(category) : int
+        + findById(categoryId) : shared_ptr<Category>
+        + findAll() : vector<shared_ptr<Category>>
+        + remove(categoryId) : bool
+    }
+
+    class FileUserRepository implements IUserRepository {
+        - filePath : string
+        + FileUserRepository(filePath)
+        + save(user) : int
+        + findById(userId) : shared_ptr<User>
+        + findByEmail(email) : shared_ptr<User>
+        + findAll() : vector<shared_ptr<User>>
+        + remove(userId) : bool
+    }
+
+    class CalendarService implements ICalendarService {
+        - eventRepository : shared_ptr<IEventRepository>
+        - categoryRepository : shared_ptr<ICategoryRepository>
+        - userRepository : shared_ptr<IUserRepository>
+        + CalendarService(eventRepo, categoryRepo, userRepo)
+        + createEvent(event) : bool
+        + getEventsForDate(date) : vector<unique_ptr<Event>>
+        + updateEvent(event) : bool
+        + deleteEvent(eventId) : bool
+    }
+}
+
+package "GUI" {
+    class MainWindow {
+        - calendarWidget : CalendarWidget*
+        - eventFormDialog : EventFormDialog*
+        - calendarService : shared_ptr<ICalendarService>
+        + MainWindow(parent)
+        + showEvent(event) : void
+        + createNewEvent() : void
+    }
+
+    class CalendarWidget {
+        - selectedDate : QDate
+        + CalendarWidget(parent)
+        + setEvents(events) : void
+        + getSelectedDate() : QDate
+        + dateClicked(date)
+    }
+
+    class EventFormDialog {
+        - titleEdit : QLineEdit*
+        - categoryCombo : QComboBox*
+        + EventFormDialog(parent)
+        + getEventData() : Event
+        + setEventData(event) : void
+        + accepted()
+    }
+}
+
+' Composition relationships
+Event *-- Category : "tem uma"
+Event *-- Recurrence : "pode ter uma"
+Event *-- User : "pertence a"
+Category *-- Category : "hierarquia"
+
+' Dependency relationships
+Recurrence -- RecurrenceType : "usa"
+
+' Repository dependencies
+CalendarService o-- IEventRepository : "usa"
+CalendarService o-- ICategoryRepository : "usa"
+CalendarService o-- IUserRepository : "usa"
+
+' GUI dependencies
+MainWindow o-- ICalendarService : "usa"
+MainWindow *-- CalendarWidget : "contém"
+MainWindow *-- EventFormDialog : "contém"
+
+note right of Event : "Demonstra composição\ncom User, Category e Recurrence"
+
+note bottom of Recurrence : "Strategy Pattern\ncom polimorfismo"
+
+note left of IEventRepository : "Repository Pattern\ncom abstração"
+
+note top of User : "Nova entidade\ndemonstando mais POO"
+
+@enduml
