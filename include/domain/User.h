@@ -16,6 +16,9 @@ public:
     // Construtor básico
     User(const std::string& name, const std::string& email);
 
+    // Construtor para carregar dados salvos (com ID específico)
+    User(int id, const std::string& name, const std::string& email);
+
     // Getters essenciais
     int getId() const;
     const std::string& getName() const;
@@ -26,6 +29,9 @@ public:
 
     // Operador de comparação
     bool operator==(const User& other) const;
+    
+    // Método toString
+    std::string toString() const;
 };
 
 #endif // AGENDA_DOMAIN_USER_H

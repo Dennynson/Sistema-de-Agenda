@@ -19,6 +19,15 @@ public:
     std::shared_ptr<Category> findById(int categoryId) const override;
     std::vector<std::shared_ptr<Category>> findAll() const override;
     bool remove(int categoryId) override;
+    
+    // Métodos específicos implementados
+    std::shared_ptr<Category> findByName(const std::string& name) const;
+    std::vector<std::shared_ptr<Category>> findByParent(int parentId) const;
+
+private:
+    // Métodos auxiliares
+    std::shared_ptr<Category> parseCategoryFromJson(const std::string& jsonLine) const;
+    void saveAll(const std::vector<std::shared_ptr<Category>>& categories);
 };
 
 #endif // FILE_CATEGORY_REPOSITORY_H

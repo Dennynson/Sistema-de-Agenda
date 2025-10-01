@@ -28,6 +28,12 @@ package "Domain" {
         + setCategory(category) : void
         + setRecurrence(recurrence) : void
         + setOwner(owner) : void
+        + operator==(other) : bool
+        + operator!=(other) : bool
+        + operator<(other) : bool
+        + operator>(other) : bool
+        + operator<=(other) : bool
+        + operator>=(other) : bool
     }
 
     class User {

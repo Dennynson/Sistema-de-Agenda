@@ -18,6 +18,9 @@ public:
     // Construtor básico
     explicit Category(const std::string& name, const std::string& color = "#3498db");
 
+    // Construtor para carregar dados salvos (com ID específico)
+    Category(int id, const std::string& name, const std::string& color = "#3498db");
+
     // Getters essenciais
     int getId() const;
     const std::string& getName() const;
@@ -26,6 +29,12 @@ public:
 
     // Setter para hierarquia
     void setParentCategory(std::shared_ptr<Category> parent);
+
+    // Métodos adicionais
+    void setColor(const std::string& newColor);
+    bool isSubcategoryOf(const Category& other) const;
+    std::string getFullPath() const;
+    std::string toString() const;
 
     // Operador de comparação
     bool operator==(const Category& other) const;

@@ -29,8 +29,12 @@ public:
     virtual std::chrono::system_clock::time_point getNextOccurrence(
         const std::chrono::system_clock::time_point& currentDate) const = 0;
 
+    // Método virtual para clonar a recorrência
+    virtual std::unique_ptr<Recurrence> clone() const = 0;
+
     RecurrenceType getType() const;
     int getInterval() const;
+    std::string toString() const;
 };
 
 /**
@@ -42,6 +46,8 @@ public:
     
     std::chrono::system_clock::time_point getNextOccurrence(
         const std::chrono::system_clock::time_point& currentDate) const override;
+    
+    std::unique_ptr<Recurrence> clone() const;
 };
 
 /**
@@ -53,6 +59,21 @@ public:
     
     std::chrono::system_clock::time_point getNextOccurrence(
         const std::chrono::system_clock::time_point& currentDate) const override;
+    
+    std::unique_ptr<Recurrence> clone() const;
+};
+
+/**
+ * @brief Recorrência mensal - herança
+ */
+class MonthlyRecurrence : public Recurrence {
+public:
+    explicit MonthlyRecurrence(int interval = 1);
+    
+    std::chrono::system_clock::time_point getNextOccurrence(
+        const std::chrono::system_clock::time_point& currentDate) const override;
+    
+    std::unique_ptr<Recurrence> clone() const;
 };
 
 #endif // AGENDA_DOMAIN_RECURRENCE_H

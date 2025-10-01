@@ -23,6 +23,11 @@ public:
     std::shared_ptr<User> findByEmail(const std::string& email) const override;
     std::vector<std::shared_ptr<User>> findAll() const override;
     bool remove(int userId) override;
+
+private:
+    // Métodos auxiliares
+    std::shared_ptr<User> parseUserFromJson(const std::string& jsonLine) const;
+    void saveAll(const std::vector<std::shared_ptr<User>>& users);
 };
 
 #endif // AGENDA_PERSISTENCE_FILE_USER_REPOSITORY_H
