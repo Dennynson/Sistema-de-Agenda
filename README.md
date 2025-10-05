@@ -2,7 +2,7 @@
 
 **Projeto Acadêmico - Programação Orientada a Objetos**
 
-Sistema de agenda funcional em C++ com interface CLI demonstrando implementação completa de conceitos POO, smart pointers, persistência em arquivos e tratamento de exceções.
+Sistema de agenda funcional em C++ com interface CLI e GUI (Qt6) demonstrando implementação completa de conceitos POO, smart pointers, persistência em arquivos e tratamento de exceções.
 
 ## 🎯 Objetivos
 
@@ -18,8 +18,8 @@ Sistema de agenda funcional em C++ com interface CLI demonstrando implementaçã
 - **Linguagem**: C++17
 - **Build System**: CMake 3.16+
 - **Persistência**: JSON em arquivos (sem bibliotecas externas)
-- **Interface**: CLI (Modo texto)
-- **Dependências**: Nenhuma (Qt6 opcional para etapas futuras)
+- **Interface**: CLI (Modo texto) e GUI (Qt6)
+- **Dependências**: Qt6 (para GUI opcional)
 
 ## 🚀 Como Compilar e Executar
 
@@ -42,17 +42,17 @@ cmake ..
 ```
 
 3. **Compilar o projeto:**
-```bash
-cmake --build .
+```powershell
+cmake --build . --config Debug
 ```
 
 4. **Executar a aplicação:**
-```bash
-# Windows
-.\agenda.exe
+```powershell
+# GUI (Windows)
+.\build\agenda_gui.exe
 
-# Linux/macOS  
-./agenda
+# CLI (Windows)
+.\build\agenda.exe
 ```
 
 ### **Estrutura de arquivos gerada:**

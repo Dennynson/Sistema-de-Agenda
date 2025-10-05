@@ -86,6 +86,11 @@ package "Domain" {
         + WeeklyRecurrence(interval)
         + getNextOccurrence(currentDate) : time_point
     }
+    
+    class MonthlyRecurrence extends Recurrence {
+        + MonthlyRecurrence(interval)
+        + getNextOccurrence(currentDate) : time_point
+    }
 }
 
 package "Interfaces" {
@@ -175,6 +180,7 @@ package "GUI" {
         + CalendarWidget(parent)
         + setEvents(events) : void
         + getSelectedDate() : QDate
+        + getEventsForMonth(month : QDate) : vector<EventInstance>
         + dateClicked(date)
     }
 
@@ -184,6 +190,8 @@ package "GUI" {
         + EventFormDialog(parent)
         + getEventData() : Event
         + setEventData(event) : void
+        + getSelectedRecurrenceType() : int
+        + setRecurrenceType(type : int) : void
         + accepted()
     }
 }
